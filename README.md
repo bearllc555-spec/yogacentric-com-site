@@ -28,12 +28,16 @@ Static output is written to `out/`.
 
 ## Deploy
 
-### GitHub Actions (recommended)
+See **[DEPLOYMENT.md](./DEPLOYMENT.md)** for full details.
 
-1. Push this repo to GitHub.
-2. Add repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
-3. Optional repository variable: `NEXT_PUBLIC_SITE_URL` (e.g. `https://yogacentricstudio.com`).
-4. Push to `main` or `dev` — workflow deploys to Pages project **yogacentric-com-site**.
+| Branch | Cloudflare preview |
+|--------|-------------------|
+| `dev` | https://dev.yogacentric-com-site.pages.dev |
+| `main` | https://yogacentric-com-site.pages.dev |
+
+1. Work on **`dev`**; merge to **`main`** for production.
+2. Add GitHub secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (see DEPLOYMENT.md).
+3. Push — Actions deploys to Pages project **yogacentric-com-site**.
 
 **GitHub:** https://github.com/bearllc555-spec/yogacentric-com-site
 

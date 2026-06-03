@@ -8,6 +8,7 @@ import { YogaCentricMain } from "@/templates/yogacentric/blocks/main-shell";
 import { YogaCentricFooter } from "@/templates/yogacentric/blocks/footer";
 import { MapBlock } from "@/templates/yogacentric/blocks/map";
 import { VersionLabel } from "@/templates/yogacentric/blocks/version-label";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,9 +26,7 @@ export const metadata: Metadata = {
     template: `%s | ${theme.meta.name}`,
   },
   description: theme.meta.tagline,
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://yogadesign.pages.dev",
-  ),
+  metadataBase: new URL(getSiteUrl()),
   openGraph: {
     title: theme.meta.name,
     description: theme.meta.tagline,
