@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Instagram, Facebook, Linkedin, Twitter } from "lucide-react";
+import { MARKETING_SITE_URL } from "@/lib/marketing-site";
 import { theme } from "../theme";
 import { content, footerLinks, socialLinks } from "../content";
 
@@ -68,36 +69,52 @@ export function YogaCentricFooter() {
           </nav>
         </div>
         <div
-          className="mt-14 flex flex-col gap-4 border-t pt-8 md:flex-row md:items-center md:justify-between"
+          className="mt-14 flex flex-col gap-6 border-t pt-8 md:flex-row md:items-end md:justify-between"
           style={{ borderColor: "rgba(255,255,255,0.15)" }}
         >
-          <p
-            className="text-lg font-bold"
-            style={{ letterSpacing: "-0.02em" }}
-          >
-            {theme.meta.name}
-          </p>
-          <div className="flex items-center gap-4">
-            {socialLinks.map((s) => {
-              const Icon = SOCIAL_ICONS[s.icon];
-              return (
-                <Link
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="transition-opacity hover:opacity-60"
-                  style={{ color: "rgba(255,255,255,0.7)" }}
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </Link>
-              );
-            })}
+          <div>
+            <p
+              className="text-lg font-bold"
+              style={{ letterSpacing: "-0.02em" }}
+            >
+              {theme.meta.name}
+            </p>
+            <p className="mt-2 text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
+              &copy; {year} {content.business.legalName}. {content.business.address.split("\n")[1]}
+            </p>
           </div>
-          <p className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
-            &copy; {year} {content.business.legalName}. {content.business.address.split("\n")[1]}
-          </p>
+          <div className="flex flex-col items-end gap-3">
+            <div className="flex items-center gap-4">
+              {socialLinks.map((s) => {
+                const Icon = SOCIAL_ICONS[s.icon];
+                return (
+                  <Link
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="transition-opacity hover:opacity-60"
+                    style={{ color: "rgba(255,255,255,0.7)" }}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </Link>
+                );
+              })}
+            </div>
+            <p className="text-xs text-right" style={{ color: "rgba(255,255,255,0.5)" }}>
+              Built by{" "}
+              <Link
+                href={MARKETING_SITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:opacity-80"
+                style={{ color: "rgba(255,255,255,0.85)" }}
+              >
+                998 web designs
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
