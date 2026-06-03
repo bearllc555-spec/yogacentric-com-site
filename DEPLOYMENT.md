@@ -29,7 +29,7 @@ Add once under **Settings → Secrets and variables → Actions**:
 | `CLOUDFLARE_API_TOKEN` | API token with Cloudflare Pages edit permission |
 | `CLOUDFLARE_ACCOUNT_ID` | `e0f6f68f26f8a26a75eaa793385019ef` |
 
-Copy from `998webdesigns-com-site` or `serenity-spa-site` if already configured there.
+GitHub Actions secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) are configured on this repo.
 
 ### Manual deploy (local)
 
